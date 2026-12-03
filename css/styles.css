@@ -19,8 +19,12 @@
   --color-border: #c8c2b8;
   --color-on-dark: #f6f4f1;
   --color-on-dark-muted: #d8d2ca;
-  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Times New Roman', Times, Georgia, serif;
+  --font-bible: 'Times New Roman', Times, Georgia, serif;
   --font-body: 'Nunito Sans', system-ui, sans-serif;
+  --color-ink: #2a2118;
+  --color-ink-muted: #5c4d3d;
+  --color-paper: #e8dcc4;
   --max-width: 1100px;
   --radius: 8px;
   --radius-lg: 12px;
@@ -68,11 +72,11 @@ a:hover {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: 600;
+  font-family: var(--font-bible);
+  font-weight: 700;
   line-height: 1.3;
   color: var(--color-heading);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
@@ -106,7 +110,9 @@ h3 { font-size: 1.35rem; }
 
 .logo-link {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
   color: var(--color-heading);
   text-decoration: none;
 }
@@ -115,21 +121,53 @@ h3 { font-size: 1.35rem; }
   color: var(--color-heading);
 }
 
+.logo-mark {
+  --logo-text-h: calc(
+    clamp(1.5rem, 3vw, 1.85rem) * 1.15 +
+    clamp(0.95rem, 2vw, 1.1rem) * 1.3 +
+    0.15rem
+  );
+  width: var(--logo-text-h);
+  height: var(--logo-text-h);
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Zoom past black padding in the source image so the sun fills the mark */
+  transform: scale(1.45);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .logo-title {
-  font-family: var(--font-heading);
+  font-family: var(--font-bible);
   font-size: clamp(1.5rem, 3vw, 1.85rem);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .logo-tagline {
+  font-family: var(--font-bible);
   font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.3;
   color: var(--color-accent);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   margin-top: 0.15rem;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .nav-toggle {
@@ -173,43 +211,68 @@ h3 { font-size: 1.35rem; }
   color: var(--color-accent-dark);
 }
 
-/* Hero */
+/* Hero — wrinkled vintage paper */
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--color-primary-mid) 0%, var(--color-primary) 50%, var(--color-primary-dark) 100%);
-  color: var(--color-on-dark);
-  padding: 5rem 0;
+  isolation: isolate;
+  color: var(--color-ink);
+  padding: 5.5rem 0;
   text-align: center;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(
+      160deg,
+      rgba(255, 248, 230, 0.25) 0%,
+      transparent 30%,
+      rgba(90, 65, 35, 0.12) 62%,
+      rgba(70, 50, 30, 0.18) 100%
+    ),
+    repeating-linear-gradient(
+      102deg,
+      transparent 0 11px,
+      rgba(70, 50, 30, 0.045) 11px 12px,
+      transparent 12px 27px,
+      rgba(110, 85, 50, 0.03) 27px 28px
+    ),
+    repeating-linear-gradient(
+      8deg,
+      transparent 0 35px,
+      rgba(60, 40, 20, 0.04) 35px 36px
+    ),
+    url('../images/vintage-paper.jpg');
+  background-size: cover, auto, auto, 480px;
+  background-position: center;
+  border-bottom: 1px solid rgba(90, 70, 40, 0.25);
+  box-shadow:
+    inset 0 0 100px rgba(90, 70, 40, 0.22),
+    inset 0 30px 60px rgba(255, 250, 235, 0.15);
 }
 
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(26, 143, 122, 0.35) 0%, transparent 42%),
-    radial-gradient(circle at 88% 72%, rgba(212, 136, 42, 0.28) 0%, transparent 40%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='rgba(246%2C244%2C241%2C0.12)' stroke-width='1'%3E%3Cpath d='M0 36h72M36 0v72M0 0l72 72M72 0L0 72'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='2.5' fill='rgba(26%2C143%2C122%2C0.45)'/%3E%3Ccircle cx='0' cy='0' r='2' fill='rgba(212%2C136%2C42%2C0.35)'/%3E%3Ccircle cx='72' cy='0' r='2' fill='rgba(212%2C136%2C42%2C0.35)'/%3E%3Ccircle cx='0' cy='72' r='2' fill='rgba(212%2C136%2C42%2C0.35)'/%3E%3Ccircle cx='72' cy='72' r='2' fill='rgba(212%2C136%2C42%2C0.35)'/%3E%3C/svg%3E");
-  background-size: auto, auto, 72px 72px;
+  z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 45% at 18% 28%, rgba(120, 85, 45, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 82% 70%, rgba(95, 65, 35, 0.2), transparent 55%),
+    radial-gradient(ellipse 90% 40% at 45% 0%, rgba(160, 130, 90, 0.18), transparent 50%),
+    radial-gradient(ellipse 100% 55% at 50% 110%, rgba(70, 50, 30, 0.28), transparent 55%);
+  mix-blend-mode: multiply;
 }
 
 .hero::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--color-accent) 0%,
-    var(--color-accent-warm) 35%,
-    var(--color-accent) 70%,
-    var(--color-accent-warm) 100%
-  );
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255, 250, 235, 0.18) 48%, transparent 56%),
+    linear-gradient(70deg, transparent 20%, rgba(80, 55, 30, 0.08) 36%, transparent 52%);
+  mix-blend-mode: soft-light;
 }
 
 .hero .container {
@@ -218,20 +281,23 @@ h3 { font-size: 1.35rem; }
 }
 
 .hero h1 {
-  color: var(--color-on-dark);
-  margin-bottom: 0.75rem;
+  font-family: var(--font-bible);
+  color: var(--color-ink);
+  margin-bottom: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 16px rgba(47, 43, 39, 0.35);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.35);
 }
 
 .hero-subtitle {
-  font-family: var(--font-heading);
+  font-family: var(--font-bible);
   font-size: 1.35rem;
-  color: var(--color-accent-warm-light);
+  color: var(--color-ink-muted);
   margin-bottom: 2rem;
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: 0.03em;
 }
 
 .hero-actions {
@@ -239,6 +305,17 @@ h3 { font-size: 1.35rem; }
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+.hero .btn-outline {
+  color: var(--color-ink);
+  border-color: rgba(42, 33, 24, 0.55);
+}
+
+.hero .btn-outline:hover {
+  background: rgba(42, 33, 24, 0.08);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
 /* Buttons */
@@ -305,12 +382,44 @@ h3 { font-size: 1.35rem; }
   margin-bottom: 2.5rem;
 }
 
+.section-header h2 {
+  font-family: var(--font-bible);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  display: inline-block;
+  position: relative;
+  padding: 0 1.75rem 0.85rem;
+}
+
+.section-header h2::before,
+.section-header h2::after {
+  content: '❧';
+  position: absolute;
+  top: 0.15em;
+  font-size: 0.7em;
+  color: var(--color-accent);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.section-header h2::before { left: 0; }
+.section-header h2::after { right: 0; transform: scaleX(-1); }
+
+.section-header h2 {
+  border-bottom: 1px solid rgba(196, 163, 90, 0.45);
+}
+
 .section-header p {
+  font-family: var(--font-bible);
   color: var(--color-text-muted);
-  margin-top: 0.5rem;
+  margin-top: 0.85rem;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
+  font-style: italic;
+  letter-spacing: 0.02em;
 }
 
 .page-header {
@@ -322,14 +431,20 @@ h3 { font-size: 1.35rem; }
 }
 
 .page-header h1 {
+  font-family: var(--font-bible);
   color: var(--color-on-dark);
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
 }
 
 .page-header p {
+  font-family: var(--font-bible);
   color: var(--color-accent-warm-light);
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
   font-style: italic;
+  letter-spacing: 0.03em;
 }
 
 /* Cards */
@@ -620,7 +735,7 @@ h3 { font-size: 1.35rem; }
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
-  font-family: var(--font-heading);
+  font-family: var(--font-bible);
 }
 
 .event-details h3 {
@@ -734,7 +849,7 @@ h3 { font-size: 1.35rem; }
 
 .site-footer h4 {
   color: var(--color-on-dark);
-  font-family: var(--font-heading);
+  font-family: var(--font-bible);
   margin-bottom: 1rem;
   font-size: 1.2rem;
   font-weight: 600;
