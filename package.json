@@ -7,7 +7,8 @@
     "start": "node server/index.js",
     "dev": "node server/index.js",
     "seed": "node server/seed.js",
-    "sync-sermons": "node server/sync-sermons.js"
+    "sync-sermons": "node server/sync-sermons.js",
+    "export-public": "node server/export-public.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

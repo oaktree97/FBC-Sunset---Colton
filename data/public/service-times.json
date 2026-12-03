@@ -1,0 +1,16 @@
+{
+  "service_times": [
+    {
+      "id": 1,
+      "label": "Bible Study",
+      "time": "9:45 AM",
+      "sort_order": 0
+    },
+    {
+      "id": 2,
+      "label": "Worship Service",
+      "time": "10:30 AM",
+      "sort_order": 1
+    }
+  ]
+}

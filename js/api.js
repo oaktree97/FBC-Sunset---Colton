@@ -1,8 +1,46 @@
 const API_BASE = '/api';
 
-async function fetchPublic(path) {
-  const res = await fetch(`${API_BASE}${path}`);
-  if (!res.ok) throw new Error(`Failed to load ${path}`);
+/** Static snapshots for hosts without the Express API (e.g. Vercel). */
+const STATIC_FALLBACKS = {
+  '/sermons': '/data/public/sermons.json',
+  '/events': '/data/public/events.json',
+  '/staff': '/data/public/staff.json',
+  '/service-times': '/data/public/service-times.json',
+  '/announcements': '/data/public/announcements.json',
+  '/homepage': '/data/public/homepage.json',
+  '/homepage/ministries': '/data/public/homepage-ministries.json',
+};
+
+function staticFallbackPath(apiPath) {
+  if (STATIC_FALLBACKS[apiPath]) return STATIC_FALLBACKS[apiPath];
+  const slugMatch = apiPath.match(/^\/announcements\/slug\/([^/]+)$/);
+  if (slugMatch) return null; // handled via announcements list below
+  return null;
+}
+
+async function fetchPublic(apiPath) {
+  try {
+    const res = await fetch(`${API_BASE}${apiPath}`);
+    if (res.ok) return res.json();
+  } catch {
+    /* fall through to static snapshot */
+  }
+
+  const slugMatch = apiPath.match(/^\/announcements\/slug\/([^/]+)$/);
+  if (slugMatch) {
+    const listRes = await fetch('/data/public/announcements.json');
+    if (!listRes.ok) throw new Error(`Failed to load ${apiPath}`);
+    const { announcements } = await listRes.json();
+    const slug = decodeURIComponent(slugMatch[1]);
+    const announcement = (announcements || []).find((a) => a.slug === slug);
+    if (!announcement) throw new Error(`Failed to load ${apiPath}`);
+    return { announcement };
+  }
+
+  const fallback = staticFallbackPath(apiPath);
+  if (!fallback) throw new Error(`Failed to load ${apiPath}`);
+  const res = await fetch(fallback);
+  if (!res.ok) throw new Error(`Failed to load ${apiPath}`);
   return res.json();
 }
 

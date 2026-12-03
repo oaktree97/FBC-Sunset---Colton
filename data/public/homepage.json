@@ -1,0 +1,30 @@
+{
+  "homepage": {
+    "id": 1,
+    "hero_title": "Welcome to the Family",
+    "hero_subtitle": "First Baptist Church — Sunset, Texas",
+    "tagline": "Your place for discipleship",
+    "find_us_title": "Find Us in Sunset",
+    "find_us_text": "We're a small-town church with a heart for our neighbors. Whether you're new to the area or looking for a church home, we invite you to come see what God is doing in our community.",
+    "ministries_title": "Family Ministries",
+    "ministries_intro": "From our youngest to our teenagers, we're committed to pointing every generation to Jesus.",
+    "kids_title": "Sunset Kids",
+    "kids_text": "Our kids deserve to be taught the truth of the gospel in new, fun, and exciting ways. We walk alongside families as they point each other to Jesus.",
+    "students_title": "Sunset Students",
+    "students_text": "We believe in the generation rising. A safe place for students to come, connect, and be fully known and fully loved as they discover who they are in Christ.",
+    "address": "407 TX-511 Spur, Sunset, TX 76270",
+    "phone": "940-600-8164",
+    "email": "thefbcsunsettx@gmail.com",
+    "giving_url": "",
+    "featured_photo_id": 1,
+    "updated_at": "2026-06-19 00:08:51"
+  },
+  "featured_photo": {
+    "id": 1,
+    "filename": "church-building.png",
+    "original_name": "church-building.png",
+    "alt_text": "First Baptist Church Sunset building with white steeple and cross on the front facade",
+    "category": "building",
+    "created_at": "2026-06-19 00:08:51"
+  }
+}

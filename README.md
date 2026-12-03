@@ -52,14 +52,16 @@ The public pages fetch content from `/api/*` endpoints at load time, so changes 
 
 ## Production Deployment
 
-This site requires a Node.js host (not static-only hosting like Netlify without functions). Good options:
+**Full site (admin + live edits):** needs a Node.js host. Good options:
 
 - [Railway](https://railway.app)
 - [Render](https://render.com)
 - [Fly.io](https://fly.io)
 - A church VPS or shared Node host
 
-Before going live:
+**Static hosts (Vercel / Netlify):** the public pages work by reading JSON snapshots in `data/public/` when `/api` is unavailable. Admin editing and uploads still need the Node server. After changing content locally, run `npm run export-public` (or `npm run sync-sermons`) and commit the updated `data/public/` files before deploying.
+
+Before going live on Node:
 
 1. Set a strong `JWT_SECRET` in `.env`
 2. Change the default admin password

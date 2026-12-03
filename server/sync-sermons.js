@@ -49,6 +49,7 @@ try {
     insert.run(s.title, s.id, '', null, i);
   });
   db.exec('COMMIT');
+  require('./export-public').exportPublicData();
   console.log(`Synced ${sermons.length} sermons from ${CHANNEL_URL}`);
 } catch (e) {
   db.exec('ROLLBACK');

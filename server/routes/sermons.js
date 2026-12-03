@@ -1,8 +1,17 @@
 const express = require('express');
 const db = require('../db');
 const { requireAuth } = require('../middleware/auth');
+const { exportPublicData } = require('../export-public');
 
 const router = express.Router();
+
+function refreshPublicSnapshot() {
+  try {
+    exportPublicData();
+  } catch (err) {
+    console.warn('Could not export public JSON snapshot', err.message);
+  }
+}
 
 router.get('/', (_req, res) => {
   const sermons = db
@@ -24,6 +33,7 @@ router.post('/', requireAuth, (req, res) => {
     )
     .run(title || '', id, notes || '', sermon_date || '', sort_order ?? 0);
   const sermon = db.prepare('SELECT * FROM sermons WHERE id = ?').get(result.lastInsertRowid);
+  refreshPublicSnapshot();
   res.status(201).json({ sermon });
 });
 
@@ -48,12 +58,14 @@ router.put('/:id', requireAuth, (req, res) => {
     req.params.id
   );
   const sermon = db.prepare('SELECT * FROM sermons WHERE id = ?').get(req.params.id);
+  refreshPublicSnapshot();
   res.json({ sermon });
 });
 
 router.delete('/:id', requireAuth, (req, res) => {
   const result = db.prepare('DELETE FROM sermons WHERE id = ?').run(req.params.id);
   if (!result.changes) return res.status(404).json({ error: 'Sermon not found' });
+  refreshPublicSnapshot();
   res.json({ ok: true });
 });
 

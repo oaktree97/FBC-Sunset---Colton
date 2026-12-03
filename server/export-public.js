@@ -1,0 +1,67 @@
+/**
+ * Write static JSON snapshots of public API data for hosts without Express
+ * (e.g. Vercel static). Public pages fall back to these when /api fails.
+ */
+const fs = require('fs');
+const path = require('path');
+const db = require('./db');
+
+const outDir = path.join(__dirname, '..', 'data', 'public');
+
+function writeJson(name, data) {
+  if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, name), JSON.stringify(data, null, 2) + '\n');
+}
+
+function exportPublicData() {
+  const sermons = db
+    .prepare('SELECT * FROM sermons ORDER BY sort_order ASC, sermon_date DESC, id DESC')
+    .all();
+  writeJson('sermons.json', { sermons });
+
+  const events = db
+    .prepare('SELECT * FROM events ORDER BY event_date ASC, id ASC')
+    .all();
+  writeJson('events.json', { events });
+
+  const staff = db
+    .prepare(
+      `SELECT s.*, p.filename AS photo_filename, p.alt_text AS photo_alt
+       FROM staff s
+       LEFT JOIN photos p ON p.id = s.photo_id
+       ORDER BY s.is_elder ASC, s.sort_order ASC, s.id ASC`
+    )
+    .all();
+  writeJson('staff.json', { staff });
+
+  const service_times = db
+    .prepare('SELECT * FROM service_times ORDER BY sort_order ASC, id ASC')
+    .all();
+  writeJson('service-times.json', { service_times });
+
+  const announcements = db
+    .prepare(
+      `SELECT * FROM announcements WHERE published = 1
+       ORDER BY published_at DESC, id DESC`
+    )
+    .all();
+  writeJson('announcements.json', { announcements });
+
+  const homepage = db.prepare('SELECT * FROM homepage WHERE id = 1').get() || {};
+  const featured_photo = homepage.featured_photo_id
+    ? db.prepare('SELECT * FROM photos WHERE id = ?').get(homepage.featured_photo_id)
+    : null;
+  writeJson('homepage.json', { homepage, featured_photo });
+
+  const ministries = db.prepare('SELECT * FROM ministries_page WHERE id = 1').get() || {};
+  writeJson('homepage-ministries.json', { ministries });
+
+  return outDir;
+}
+
+if (require.main === module) {
+  const dir = exportPublicData();
+  console.log(`Exported public JSON to ${dir}`);
+}
+
+module.exports = { exportPublicData };

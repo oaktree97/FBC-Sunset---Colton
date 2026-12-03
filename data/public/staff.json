@@ -1,0 +1,100 @@
+{
+  "staff": [
+    {
+      "id": 1,
+      "name": "Randall & Ryan Templin",
+      "role": "Lead Pastor / Family Ministries Director",
+      "bio": "Pastor Randall was born and raised in Lewisville, Texas. He has been in ministry for over 10 years. He has a heart to see people step into their calling and to truly disciple people well. Randall is married to his wife Ryan of 7 years and they have a beautiful little girl named Everly. He loves his family and sees them as his number one ministry.",
+      "photo_id": null,
+      "is_featured": 1,
+      "is_elder": 0,
+      "sort_order": 0,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 2,
+      "name": "David Herring",
+      "role": "Youth Pastor",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 0,
+      "sort_order": 1,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 3,
+      "name": "Barbara Pellet",
+      "role": "Worship",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 0,
+      "sort_order": 2,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 4,
+      "name": "Shannon & Eddie Cashion",
+      "role": "Tech / Grounds Keeper",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 0,
+      "sort_order": 3,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 5,
+      "name": "Donna Hooten",
+      "role": "Financial Secretary",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 0,
+      "sort_order": 4,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 6,
+      "name": "Biff Huddleston",
+      "role": "Elder",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 1,
+      "sort_order": 5,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 7,
+      "name": "James Capps",
+      "role": "Elder",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 1,
+      "sort_order": 6,
+      "photo_filename": null,
+      "photo_alt": null
+    },
+    {
+      "id": 8,
+      "name": "Jeff Jackson",
+      "role": "Elder",
+      "bio": "",
+      "photo_id": null,
+      "is_featured": 0,
+      "is_elder": 1,
+      "sort_order": 7,
+      "photo_filename": null,
+      "photo_alt": null
+    }
+  ]
+}

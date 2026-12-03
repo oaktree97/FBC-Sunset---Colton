@@ -148,4 +148,6 @@ if (db.prepare('SELECT COUNT(*) AS c FROM photos').get().c === 0 && fs.existsSyn
   db.prepare('UPDATE homepage SET featured_photo_id = ? WHERE id = 1').run(result.lastInsertRowid);
 }
 
+require('./export-public').exportPublicData();
 console.log('Database seeded successfully.');
+console.log('Exported public JSON snapshots to data/public/');
