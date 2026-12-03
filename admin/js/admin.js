@@ -624,15 +624,16 @@ async function renderPhotos() {
   main.innerHTML = `
     <div class="page-header"><h1>Photos</h1><p>Upload and manage images used across the website.</p></div>
     <div class="panel">
-      <label class="upload-zone" id="upload-zone">
+      <h3>Upload Photo</h3>
+      <div class="form-row">
+        <div class="form-group"><label for="photo-alt">Alt Text</label><input id="photo-alt" placeholder="Describe the image"></div>
+        <div class="form-group"><label for="photo-cat">Category</label><select id="photo-cat"><option value="general">General</option><option value="building">Building</option><option value="staff">Staff</option><option value="ministry">Ministry</option><option value="events">Events</option></select></div>
+      </div>
+      <label class="upload-zone" id="upload-zone" for="photo-file">
         <input type="file" id="photo-file" accept="image/*">
         <p><strong>Click to upload</strong> or drag a photo here</p>
         <p class="form-hint">JPG, PNG, GIF, WebP (max 10 MB)</p>
       </label>
-      <div class="form-row">
-        <div class="form-group"><label>Alt Text</label><input id="photo-alt" placeholder="Describe the image"></div>
-        <div class="form-group"><label>Category</label><select id="photo-cat"><option value="general">General</option><option value="building">Building</option><option value="staff">Staff</option><option value="ministry">Ministry</option><option value="events">Events</option></select></div>
-      </div>
     </div>
     <div class="panel"><h3>Photo Library</h3><div class="photo-grid" id="photo-grid">${grid}</div></div>`;
 
