@@ -50,14 +50,23 @@ function exportPublicData() {
     .all();
   writeJson('announcements.json', { announcements });
 
+  const getPhoto = (id) =>
+    id ? db.prepare('SELECT * FROM photos WHERE id = ?').get(id) || null : null;
+
   const homepage = db.prepare('SELECT * FROM homepage WHERE id = 1').get() || {};
-  const featured_photo = homepage.featured_photo_id
-    ? db.prepare('SELECT * FROM photos WHERE id = ?').get(homepage.featured_photo_id)
-    : null;
-  writeJson('homepage.json', { homepage, featured_photo });
+  writeJson('homepage.json', {
+    homepage,
+    featured_photo: getPhoto(homepage.featured_photo_id),
+    kids_photo: getPhoto(homepage.kids_photo_id),
+    students_photo: getPhoto(homepage.students_photo_id),
+  });
 
   const ministries = db.prepare('SELECT * FROM ministries_page WHERE id = 1').get() || {};
-  writeJson('homepage-ministries.json', { ministries });
+  writeJson('homepage-ministries.json', {
+    ministries,
+    kids_photo: getPhoto(ministries.kids_photo_id),
+    students_photo: getPhoto(ministries.students_photo_id),
+  });
 
   return outDir;
 }

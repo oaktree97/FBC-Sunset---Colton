@@ -20,6 +20,45 @@ function esc(str) {
   return d.innerHTML;
 }
 
+function photoSelect(name, photos, selectedId, label = 'Photo') {
+  const options = photos.map((p) =>
+    `<option value="${p.id}" data-src="/uploads/${esc(p.filename)}" ${selectedId == p.id ? 'selected' : ''}>${esc(p.original_name || p.filename)}</option>`
+  ).join('');
+  const selected = photos.find((p) => p.id == selectedId);
+  const previewSrc = selected ? `/uploads/${esc(selected.filename)}` : '';
+  return `
+    <div class="form-group photo-picker">
+      <label>${esc(label)}</label>
+      <select name="${esc(name)}" class="photo-select">
+        <option value="">None</option>
+        ${options}
+      </select>
+      <div class="photo-preview ${previewSrc ? '' : 'hidden'}">
+        ${previewSrc ? `<img src="${previewSrc}" alt="Selected photo preview">` : ''}
+      </div>
+      <p class="form-hint">Upload photos in the Photos section first.</p>
+    </div>`;
+}
+
+function bindPhotoPickers(root = document) {
+  root.querySelectorAll('.photo-select').forEach((select) => {
+    select.addEventListener('change', () => {
+      const picker = select.closest('.photo-picker');
+      const preview = picker?.querySelector('.photo-preview');
+      if (!preview) return;
+      const opt = select.selectedOptions[0];
+      const src = opt?.dataset?.src;
+      if (src) {
+        preview.classList.remove('hidden');
+        preview.innerHTML = `<img src="${src}" alt="Selected photo preview">`;
+      } else {
+        preview.classList.add('hidden');
+        preview.innerHTML = '';
+      }
+    });
+  });
+}
+
 function toast(msg, type = 'success') {
   const el = document.createElement('div');
   el.className = `alert alert-${type}`;
@@ -137,11 +176,11 @@ async function renderDashboard() {
 async function renderHomepage() {
   const main = document.getElementById('main-content');
   main.innerHTML = '<p class="empty-state">Loading...</p>';
-  const { homepage, featured_photo } = await api('/homepage');
-  const { photos } = await api('/photos');
-  const photoOptions = photos.map((p) =>
-    `<option value="${p.id}" ${homepage.featured_photo_id == p.id ? 'selected' : ''}>${esc(p.original_name || p.filename)}</option>`
-  ).join('');
+  const [{ homepage }, { photos }, { ministries }] = await Promise.all([
+    api('/homepage'),
+    api('/photos'),
+    api('/homepage/ministries'),
+  ]);
 
   main.innerHTML = `
     <div class="page-header"><h1>Homepage</h1><p>Update welcome message, contact info, and ministry cards.</p></div>
@@ -156,10 +195,7 @@ async function renderHomepage() {
         <h3>Find Us Section</h3>
         <div class="form-group"><label>Section Title</label><input name="find_us_title" value="${esc(homepage.find_us_title)}"></div>
         <div class="form-group"><label>Description</label><textarea name="find_us_text">${esc(homepage.find_us_text)}</textarea></div>
-        <div class="form-group"><label>Featured Building Photo</label>
-          <select name="featured_photo_id"><option value="">None</option>${photoOptions}</select>
-          <p class="form-hint">Upload photos in the Photos section first.</p>
-        </div>
+        ${photoSelect('featured_photo_id', photos, homepage.featured_photo_id, 'Featured Building Photo')}
       </div>
       <div class="panel">
         <h3>Family Ministries Cards</h3>
@@ -171,6 +207,10 @@ async function renderHomepage() {
         </div>
         <div class="form-group"><label>Kids Card Text</label><textarea name="kids_text">${esc(homepage.kids_text)}</textarea></div>
         <div class="form-group"><label>Students Card Text</label><textarea name="students_text">${esc(homepage.students_text)}</textarea></div>
+        <div class="form-row">
+          ${photoSelect('kids_photo_id', photos, homepage.kids_photo_id, 'Kids Card Photo')}
+          ${photoSelect('students_photo_id', photos, homepage.students_photo_id, 'Students Card Photo')}
+        </div>
       </div>
       <div class="panel">
         <h3>Contact & Giving</h3>
@@ -181,37 +221,36 @@ async function renderHomepage() {
         </div>
         <div class="form-group"><label>Online Giving URL</label><input name="giving_url" value="${esc(homepage.giving_url)}" placeholder="https://"></div>
       </div>
-        <button type="submit" class="btn btn-primary">Save Homepage</button>
-      </form>
-      <form id="ministries-form" style="margin-top:2rem;">
-        <div class="panel">
-          <h3>Family Ministries Page</h3>
-          <p class="form-hint" style="margin-bottom:1rem;">Content for the full Family Ministries page.</p>
-          <div class="form-group"><label>Kids Section Title</label><input name="kids_title" id="mp-kids-title"></div>
-          <div class="form-group"><label>Kids Section Content</label><textarea name="kids_content" id="mp-kids-content" rows="5"></textarea></div>
-          <div class="form-group"><label>Students Section Title</label><input name="students_title" id="mp-students-title"></div>
-          <div class="form-group"><label>Students Section Content</label><textarea name="students_content" id="mp-students-content" rows="5"></textarea></div>
-          <div class="form-row">
-            <div class="form-group"><label>Contact Name</label><input name="contact_name" id="mp-contact-name"></div>
-            <div class="form-group"><label>Contact Title</label><input name="contact_note" id="mp-contact-note"></div>
-          </div>
-          <button type="submit" class="btn btn-primary">Save Ministries Page</button>
+      <button type="submit" class="btn btn-primary">Save Homepage</button>
+    </form>
+    <form id="ministries-form" style="margin-top:2rem;">
+      <div class="panel">
+        <h3>Family Ministries Page</h3>
+        <p class="form-hint" style="margin-bottom:1rem;">Content and photos for the full Family Ministries page tiles.</p>
+        <div class="form-group"><label>Kids Section Title</label><input name="kids_title" value="${esc(ministries.kids_title || '')}"></div>
+        <div class="form-group"><label>Kids Section Content</label><textarea name="kids_content" rows="5">${esc(ministries.kids_content || '')}</textarea></div>
+        ${photoSelect('kids_photo_id', photos, ministries.kids_photo_id, 'Kids Section Photo')}
+        <div class="form-group"><label>Students Section Title</label><input name="students_title" value="${esc(ministries.students_title || '')}"></div>
+        <div class="form-group"><label>Students Section Content</label><textarea name="students_content" rows="5">${esc(ministries.students_content || '')}</textarea></div>
+        ${photoSelect('students_photo_id', photos, ministries.students_photo_id, 'Students Section Photo')}
+        <div class="form-row">
+          <div class="form-group"><label>Contact Name</label><input name="contact_name" value="${esc(ministries.contact_name || '')}"></div>
+          <div class="form-group"><label>Contact Title</label><input name="contact_note" value="${esc(ministries.contact_note || '')}"></div>
         </div>
-      </form>`;
+        <button type="submit" class="btn btn-primary">Save Ministries Page</button>
+      </div>
+    </form>`;
 
-  const { ministries } = await api('/homepage/ministries');
-  document.getElementById('mp-kids-title').value = ministries.kids_title || '';
-  document.getElementById('mp-kids-content').value = ministries.kids_content || '';
-  document.getElementById('mp-students-title').value = ministries.students_title || '';
-  document.getElementById('mp-students-content').value = ministries.students_content || '';
-  document.getElementById('mp-contact-name').value = ministries.contact_name || '';
-  document.getElementById('mp-contact-note').value = ministries.contact_note || '';
+  bindPhotoPickers(main);
 
   document.getElementById('ministries-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
+    const body = Object.fromEntries(fd);
+    body.kids_photo_id = body.kids_photo_id || null;
+    body.students_photo_id = body.students_photo_id || null;
     try {
-      await api('/homepage/ministries', { method: 'PUT', body: Object.fromEntries(fd) });
+      await api('/homepage/ministries', { method: 'PUT', body });
       toast('Ministries page saved!');
     } catch (err) { toast(err.message, 'error'); }
   });
@@ -221,6 +260,8 @@ async function renderHomepage() {
     const fd = new FormData(e.target);
     const body = Object.fromEntries(fd);
     body.featured_photo_id = body.featured_photo_id || null;
+    body.kids_photo_id = body.kids_photo_id || null;
+    body.students_photo_id = body.students_photo_id || null;
     try {
       await api('/homepage', { method: 'PUT', body });
       toast('Homepage saved!');

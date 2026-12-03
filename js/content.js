@@ -26,7 +26,7 @@ async function renderHomepage() {
   if (!heroTitle) return;
 
   try {
-    const [{ homepage, featured_photo }, { service_times }, { events }, { announcements }] = await Promise.all([
+    const [{ homepage, featured_photo, kids_photo, students_photo }, { service_times }, { events }, { announcements }] = await Promise.all([
       fetchPublic('/homepage'),
       fetchPublic('/service-times'),
       fetchPublic('/events'),
@@ -57,10 +57,12 @@ async function renderHomepage() {
     if (kidsCard) {
       kidsCard.querySelector('h3').textContent = homepage.kids_title || 'Sunset Kids';
       kidsCard.querySelector('p').textContent = homepage.kids_text || '';
+      setCardPhoto(kidsCard.querySelector('[data-kids-photo]'), kids_photo, homepage.kids_title || 'Sunset Kids');
     }
     if (studentsCard) {
       studentsCard.querySelector('h3').textContent = homepage.students_title || 'Sunset Students';
       studentsCard.querySelector('p').textContent = homepage.students_text || '';
+      setCardPhoto(studentsCard.querySelector('[data-students-photo]'), students_photo, homepage.students_title || 'Sunset Students');
     }
 
     const stGrid = document.querySelector('[data-service-times]');
@@ -122,6 +124,28 @@ async function renderHomepage() {
 function upcomingEvents(events) {
   const today = new Date().toISOString().slice(0, 10);
   return (events || []).filter((ev) => ev.event_date >= today);
+}
+
+function setCardPhoto(el, photo, altFallback) {
+  if (!el) return;
+  if (photo?.filename) {
+    el.hidden = false;
+    el.innerHTML = `<img src="${photoUrl(photo.filename)}" alt="${esc(photo.alt_text || altFallback)}">`;
+  } else {
+    el.hidden = true;
+    el.innerHTML = '';
+  }
+}
+
+function setMinistryImage(el, photo, fallbackLabel) {
+  if (!el) return;
+  if (photo?.filename) {
+    el.classList.add('has-photo');
+    el.innerHTML = `<img src="${photoUrl(photo.filename)}" alt="${esc(photo.alt_text || fallbackLabel)}"><span class="ministry-image-fallback">${esc(fallbackLabel)}</span>`;
+  } else {
+    el.classList.remove('has-photo');
+    el.innerHTML = `<span class="ministry-image-fallback">${esc(fallbackLabel)}</span>`;
+  }
 }
 
 async function renderEventsPage() {
@@ -215,12 +239,18 @@ async function renderMinistriesPage() {
   const kidsEl = document.getElementById('ministry-kids');
   if (!kidsEl) return;
   try {
-    const { ministries } = await fetchPublic('/homepage/ministries');
-    const { homepage } = await fetchPublic('/homepage');
-    document.getElementById('ministry-kids-title').textContent = ministries.kids_title || 'Sunset Kids';
+    const [{ ministries, kids_photo, students_photo }, { homepage }] = await Promise.all([
+      fetchPublic('/homepage/ministries'),
+      fetchPublic('/homepage'),
+    ]);
+    const kidsTitle = ministries.kids_title || 'Sunset Kids';
+    const studentsTitle = ministries.students_title || 'Sunset Students';
+    document.getElementById('ministry-kids-title').textContent = kidsTitle;
     document.getElementById('ministry-kids-content').innerHTML = (ministries.kids_content || '').split('\n\n').map((p) => `<p>${esc(p)}</p>`).join('');
-    document.getElementById('ministry-students-title').textContent = ministries.students_title || 'Sunset Students';
+    document.getElementById('ministry-students-title').textContent = studentsTitle;
     document.getElementById('ministry-students-content').innerHTML = (ministries.students_content || '').split('\n\n').map((p) => `<p>${esc(p)}</p>`).join('');
+    setMinistryImage(document.querySelector('[data-ministry-kids-image]'), kids_photo, kidsTitle);
+    setMinistryImage(document.querySelector('[data-ministry-students-image]'), students_photo, studentsTitle);
     const contact = document.getElementById('ministry-contact');
     if (contact) {
       contact.querySelector('h3').textContent = ministries.contact_name || '';

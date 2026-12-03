@@ -6,6 +6,24 @@
     "students_title": "Sunset Students",
     "students_content": "We believe in the generation rising. We hope to provide a safe place for all students to come, connect, and be fully known and fully loved. Our goal is to facilitate a fun environment to discover Jesus and who we are in Him.\n\nMiddle school and high school students are welcome to join us for weekly gatherings, events, and opportunities to grow in faith and friendship.",
     "contact_name": "Randall Templin",
-    "contact_note": "Lead Pastor / Family Ministries Director"
+    "contact_note": "Lead Pastor / Family Ministries Director",
+    "kids_photo_id": 2,
+    "students_photo_id": 3
+  },
+  "kids_photo": {
+    "id": 2,
+    "filename": "1796338403728-616363741.png",
+    "original_name": "Sunset Kids Ministry_ Bible, Lamb, and Cross.png",
+    "alt_text": "Sunset Kids",
+    "category": "ministry",
+    "created_at": "2026-12-03 22:53:23"
+  },
+  "students_photo": {
+    "id": 3,
+    "filename": "1796338480139-730889201.png",
+    "original_name": "Sunset Student Ministry Poster.png",
+    "alt_text": "Sunset Students",
+    "category": "ministry",
+    "created_at": "2026-12-03 22:54:40"
   }
 }

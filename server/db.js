@@ -106,8 +106,22 @@ db.exec(`
     students_title TEXT,
     students_content TEXT,
     contact_name TEXT,
-    contact_note TEXT
+    contact_note TEXT,
+    kids_photo_id INTEGER REFERENCES photos(id) ON DELETE SET NULL,
+    students_photo_id INTEGER REFERENCES photos(id) ON DELETE SET NULL
   );
 `);
+
+function ensureColumn(table, column, definition) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all();
+  if (!cols.some((c) => c.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
+ensureColumn('homepage', 'kids_photo_id', 'INTEGER REFERENCES photos(id) ON DELETE SET NULL');
+ensureColumn('homepage', 'students_photo_id', 'INTEGER REFERENCES photos(id) ON DELETE SET NULL');
+ensureColumn('ministries_page', 'kids_photo_id', 'INTEGER REFERENCES photos(id) ON DELETE SET NULL');
+ensureColumn('ministries_page', 'students_photo_id', 'INTEGER REFERENCES photos(id) ON DELETE SET NULL');
 
 module.exports = db;
