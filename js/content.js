@@ -1,3 +1,4 @@
+(function () {
 const { fetchPublic, photoUrl, formatDate, formatShortDate, esc, getBasePath, getPostUrl } = window.SiteAPI;
 
 async function loadSiteSettings() {
@@ -294,3 +295,4 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBlogIndex();
   renderBlogPost();
 });
+})();

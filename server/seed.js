@@ -110,14 +110,24 @@ if (db.prepare('SELECT COUNT(*) AS c FROM announcements').get().c === 0) {
 }
 
 if (db.prepare('SELECT COUNT(*) AS c FROM sermons').get().c === 0) {
-  const ids = [
-    '8g3XTFruolM', 'irCtjV3kHmI', '4K3_ixsQkPc', '2b5W_8Zimpk',
-    'DwGjuspfnRU', '4JQAYxMEpwo', 'zeT5XS5Hy_U', 'pHGTqIXRy_o', 'Ae6vFJMH1Ig',
+  const sermons = [
+    { id: 'yFWJf1jOZCQ', title: 'ACTS 2 - THE SOUND & THE SPIRIT / Pastor Randall Templin' },
+    { id: '2VzGkNlc-Is', title: 'Second Thought Podcast - week 2 - This Is My Story' },
+    { id: 'hTrISqdtYgs', title: 'Second Thought Podcast - week 1 - The Word' },
+    { id: '8HFQITRFGEc', title: 'A Powerful Name / Randall Templin' },
+    { id: '-v34pnFo_Ac', title: 'How Do You Approach A Holy God? / Pastor Randall Templin' },
+    { id: 'CFx-8-ifYU4', title: 'How Is Your Soul? / Pastor Randall Templin' },
+    { id: 'C26XsUCVyPE', title: 'Until All Have Heard / Randall Templin' },
+    { id: 'DS4RYbRtn-w', title: 'Dustin Dickinson / Perspective' },
+    { id: '9YJ0DZHsE6Q', title: 'Today Is The Time / Eddie Cox' },
+    { id: 'HrVGSAGTQR8', title: 'X occult member chasing after the heart of God!' },
+    { id: 'V3Gxeq_PYxw', title: 'What Needs To Happen After Salvation / Severed' },
+    { id: '1Cgcn0p3EOQ', title: 'A Wake Up Call To The Church! / The Beatitudes' },
   ];
   const insert = db.prepare(
-    'INSERT INTO sermons (youtube_id, sort_order) VALUES (?, ?)'
+    'INSERT INTO sermons (title, youtube_id, sort_order) VALUES (?, ?, ?)'
   );
-  ids.forEach((id, i) => insert.run(id, i));
+  sermons.forEach((s, i) => insert.run(s.title, s.id, i));
 }
 
 const churchPhoto = path.join(__dirname, '..', 'images', 'church-building.png');

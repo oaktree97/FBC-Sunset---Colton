@@ -12,7 +12,10 @@
 <body>
   <div id="login-screen" class="login-screen">
     <div class="login-card">
-      <h1>FBC Sunset Admin</h1>
+      <div class="login-brand">
+        <span class="login-logo"><img src="/images/logo.png" alt="FBC Sunset"></span>
+        <h1>FBC Sunset Admin</h1>
+      </div>
       <p class="subtitle">Sign in to manage church content</p>
       <div id="login-error" class="alert alert-error hidden"></div>
       <form id="login-form">
@@ -32,8 +35,11 @@
   <div id="app" class="admin-layout hidden">
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <h2>FBC Sunset</h2>
-        <p>Content Manager</p>
+        <span class="sidebar-logo"><img src="/images/logo.png" alt="FBC Sunset"></span>
+        <div class="sidebar-brand-text">
+          <h2>FBC Sunset</h2>
+          <p>Content Manager</p>
+        </div>
       </div>
       <nav class="sidebar-nav" id="sidebar-nav">
         <button class="nav-item active" data-view="dashboard">Dashboard</button>
