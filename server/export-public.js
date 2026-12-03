@@ -19,9 +19,12 @@ function exportPublicData() {
     .all();
   writeJson('sermons.json', { sermons });
 
+  const today = new Date().toISOString().slice(0, 10);
   const events = db
-    .prepare('SELECT * FROM events ORDER BY event_date ASC, id ASC')
-    .all();
+    .prepare(
+      `SELECT * FROM events WHERE event_date >= ? ORDER BY event_date ASC, event_time ASC`
+    )
+    .all(today);
   writeJson('events.json', { events });
 
   const staff = db

@@ -1,24 +1,3 @@
 {
-  "events": [
-    {
-      "id": 1,
-      "title": "Sunday Worship Service",
-      "event_date": "2026-06-22",
-      "event_time": "10:30 AM",
-      "location": "FBC Sunset Sanctuary",
-      "description": "Join us for Bible study at 9:45 AM followed by worship at 10:30 AM. All are welcome!",
-      "created_at": "2026-06-19 00:08:51",
-      "updated_at": "2026-06-19 00:08:51"
-    },
-    {
-      "id": 2,
-      "title": "Sunset Students Night",
-      "event_date": "2026-06-25",
-      "event_time": "6:30 PM",
-      "location": "FBC Sunset",
-      "description": "Students gather for fellowship, games, and a time in God's Word. Middle and high school welcome.",
-      "created_at": "2026-06-19 00:08:51",
-      "updated_at": "2026-06-19 00:08:51"
-    }
-  ]
+  "events": []
 }

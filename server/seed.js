@@ -86,12 +86,18 @@ if (db.prepare('SELECT COUNT(*) AS c FROM events').get().c === 0) {
   const insert = db.prepare(
     `INSERT INTO events (title, event_date, event_time, location, description) VALUES (?, ?, ?, ?, ?)`
   );
+  const nextSunday = new Date();
+  nextSunday.setHours(12, 0, 0, 0);
+  nextSunday.setDate(nextSunday.getDate() + ((7 - nextSunday.getDay()) % 7 || 7));
+  const studentsNight = new Date(nextSunday);
+  studentsNight.setDate(studentsNight.getDate() + 3);
+  const toDate = (d) => d.toISOString().slice(0, 10);
   insert.run(
-    'Sunday Worship Service', '2026-06-22', '10:30 AM', 'FBC Sunset Sanctuary',
+    'Sunday Worship Service', toDate(nextSunday), '10:30 AM', 'FBC Sunset Sanctuary',
     'Join us for Bible study at 9:45 AM followed by worship at 10:30 AM. All are welcome!'
   );
   insert.run(
-    'Sunset Students Night', '2026-06-25', '6:30 PM', 'FBC Sunset',
+    'Sunset Students Night', toDate(studentsNight), '6:30 PM', 'FBC Sunset',
     "Students gather for fellowship, games, and a time in God's Word. Middle and high school welcome."
   );
 }

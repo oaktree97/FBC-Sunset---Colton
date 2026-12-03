@@ -81,10 +81,11 @@ async function renderHomepage() {
 
     const eventPreview = document.getElementById('event-preview');
     if (eventPreview) {
-      if (events.length === 0) {
+      const upcoming = upcomingEvents(events);
+      if (upcoming.length === 0) {
         eventPreview.innerHTML = '<p class="empty-state">No upcoming events. Check back soon!</p>';
       } else {
-        const ev = events[0];
+        const ev = upcoming[0];
         const { month, day } = formatShortDate(ev.event_date);
         eventPreview.innerHTML = `
           <div class="event-card">
@@ -118,11 +119,17 @@ async function renderHomepage() {
   }
 }
 
+function upcomingEvents(events) {
+  const today = new Date().toISOString().slice(0, 10);
+  return (events || []).filter((ev) => ev.event_date >= today);
+}
+
 async function renderEventsPage() {
   const container = document.getElementById('events-list');
   if (!container) return;
   try {
-    const { events } = await fetchPublic('/events');
+    const { events: allEvents } = await fetchPublic('/events');
+    const events = upcomingEvents(allEvents);
     if (events.length === 0) {
       container.innerHTML = '<p class="empty-state">No upcoming events at this time. Check back soon!</p>';
       return;
