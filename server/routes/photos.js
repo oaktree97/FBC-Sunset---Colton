@@ -4,8 +4,17 @@ const path = require('path');
 const fs = require('fs');
 const db = require('../db');
 const { requireAuth, requireRole } = require('../middleware/auth');
+const { exportPublicData } = require('../export-public');
 
 const router = express.Router();
+
+function refreshPublicSnapshot() {
+  try {
+    exportPublicData();
+  } catch (err) {
+    console.warn('Could not export public JSON snapshot', err.message);
+  }
+}
 
 const uploadDir = path.join(__dirname, '..', '..', 'uploads');
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
@@ -48,6 +57,7 @@ router.post('/', requireAuth, upload.single('photo'), (req, res) => {
       category || 'general'
     );
   const photo = db.prepare('SELECT * FROM photos WHERE id = ?').get(result.lastInsertRowid);
+  refreshPublicSnapshot();
   res.status(201).json({ photo });
 });
 
@@ -61,6 +71,7 @@ router.put('/:id', requireAuth, (req, res) => {
     req.params.id
   );
   const photo = db.prepare('SELECT * FROM photos WHERE id = ?').get(req.params.id);
+  refreshPublicSnapshot();
   res.json({ photo });
 });
 
@@ -70,6 +81,7 @@ router.delete('/:id', requireAuth, requireRole('admin'), (req, res) => {
   const filePath = path.join(uploadDir, photo.filename);
   if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
   db.prepare('DELETE FROM photos WHERE id = ?').run(req.params.id);
+  refreshPublicSnapshot();
   res.json({ ok: true });
 });
 

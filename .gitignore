@@ -2,5 +2,5 @@ node_modules/
 data/fbc.db
 data/fbc.db-journal
 .env
-uploads/*
-!uploads/.gitkeep
+# Uploaded photos are committed so static hosts (Vercel) can serve them.
+# Keep very large/temporary local-only dumps out of git if needed later.

@@ -59,7 +59,7 @@ The public pages fetch content from `/api/*` endpoints at load time, so changes 
 - [Fly.io](https://fly.io)
 - A church VPS or shared Node host
 
-**Static hosts (Vercel / Netlify):** the public pages work by reading JSON snapshots in `data/public/` when `/api` is unavailable. Admin editing and uploads still need the Node server. After changing content locally, run `npm run export-public` (or `npm run sync-sermons`) and commit the updated `data/public/` files before deploying.
+**Static hosts (Vercel / Netlify):** the public pages work by reading JSON snapshots in `data/public/` when `/api` is unavailable. Admin editing still needs the Node server locally. After changing content or uploading photos, run `npm run export-public`, then commit and push both `data/public/` and any new files in `uploads/` so Vercel can serve the images.
 
 Before going live on Node:
 
